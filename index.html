@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlTag">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام طلبات الطعام الجامعي</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+z
+<body>
+    <!-- شاشة البداية والتحقق من تسجيل الدخول -->
+    <!-- شاشة البداية والتحقق من تسجيل الدخول -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h1 data-i18n="system_title">نظام طلبات الطعام الجامعي</h1>
+                <p data-i18n="login_subtitle">قم بتسجيل الدخول للوصول إلى حسابك</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" data-tab="student" data-i18n="student_tab">طالب</button>
+                <button class="tab-btn" data-tab="employee" data-i18n="employee_tab">موظف</button>
+                <button class="tab-btn" data-tab="manager" data-i18n="manager_tab">مدير</button>
+            </div>
+
+            <!-- نموذج تسجيل دخول الطالب -->
+            <form id="studentLoginForm" class="login-form active">
+                <div class="form-group">
+                    <label data-i18n="student_id_label"><i class="fas fa-id-card"></i> رقم الطالب</label>
+                    <input type="text" id="studentId" data-i18n="student_id_placeholder" placeholder="أدخل رقم الطالب"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="password_label"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="studentPassword" data-i18n="password_placeholder"
+                        placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button type="submit" class="login-btn student-btn" data-i18n="login_student_btn">
+                    <i class="fas fa-sign-in-alt"></i> دخول كطالب
+                </button>
+                <div class="register-link">
+                    <p><span data-i18n="no_account">ليس لديك حساب؟</span> <a href="#" id="showRegister"
+                            data-i18n="register_now">سجل الآن</a></p>
+                </div>
+            </form>
+
+            <!-- نموذج تسجيل دخول الموظف -->
+            <form id="employeeLoginForm" class="login-form">
+                <div class="form-group">
+                    <label data-i18n="employee_name_label"><i class="fas fa-user"></i> اسم الموظف</label>
+                    <input type="text" id="employeeName" data-i18n="employee_name_placeholder"
+                        placeholder="أدخل اسم الموظف" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pin_label"><i class="fas fa-key"></i> الرمز السري</label>
+                    <input type="password" id="employeePassword" data-i18n="pin_placeholder"
+                        placeholder="أدخل الرمز السري" required>
+                </div>
+                <button type="submit" class="login-btn employee-btn" data-i18n="login_employee_btn">
+                    <i class="fas fa-sign-in-alt"></i> دخول كموظف
+                </button>
+            </form>
+
+            <!-- نموذج تسجيل دخول المدير -->
+            <form id="managerLoginForm" class="login-form">
+                <div class="form-group">
+                    <label data-i18n="manager_name_label"><i class="fas fa-user-shield"></i> اسم المدير</label>
+                    <input type="text" id="managerName" data-i18n="manager_name_placeholder"
+                        placeholder="أدخل اسم المدير" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pin_label"><i class="fas fa-key"></i> الرمز السري</label>
+                    <input type="password" id="managerPassword" data-i18n="pin_placeholder"
+                        placeholder="أدخل الرمز السري" required>
+                </div>
+                <button type="submit" class="login-btn manager-btn" data-i18n="login_manager_btn">
+                    <i class="fas fa-sign-in-alt"></i> دخول كمدير
+                </button>
+            </form>
+
+            <!-- نموذج تسجيل طالب جديد -->
+            <form id="studentRegisterForm" class="login-form">
+                <div class="form-group">
+                    <label data-i18n="full_name_label"><i class="fas fa-user"></i> الاسم الكامل</label>
+                    <input type="text" id="registerName" data-i18n="full_name_placeholder"
+                        placeholder="أدخل الاسم الكامل" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="student_id_label"><i class="fas fa-id-card"></i> رقم الطالب</label>
+                    <input type="text" id="registerStudentId" data-i18n="student_id_placeholder"
+                        placeholder="أدخل رقم الطالب" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="email_label"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <input type="email" id="registerEmail" data-i18n="email_placeholder"
+                        placeholder="أدخل البريد الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="password_label"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input type="password" id="registerPassword" data-i18n="password_placeholder"
+                        placeholder="أدخل كلمة المرور" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="confirm_password_label"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
+                    <input type="password" id="registerConfirmPassword" data-i18n="confirm_password_placeholder"
+                        placeholder="أعد إدخال كلمة المرور" required>
+                </div>
+                <button type="submit" class="login-btn register-btn" data-i18n="register_btn">
+                    <i class="fas fa-user-plus"></i> تسجيل الحساب
+                </button>
+                <div class="register-link">
+                    <p><span data-i18n="have_account">لديك حساب؟</span> <a href="#" id="showLogin"
+                            data-i18n="login_link">سجل الدخول</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية للطالب -->
+    <div id="studentInterface" class="student-interface hidden">
+        <header class="student-header">
+            <div class="header-right">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span data-i18n="app_name">طلبات الطعام</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="search-box">
+                    <input type="text" id="studentSearch" data-i18n="search_placeholder_student"
+                        placeholder="ابحث عن وجبات...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="header-left">
+                <button class="cart-btn" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-i18n="cart_title">سلة التسوق</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn" id="studentMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="studentNameDisplay">الطالب</span>
+                    </button>
+                    <div class="dropdown-menu" id="studentDropdown">
+                        <a href="#" id="studentOrders"><i class="fas fa-history"></i> <span
+                                data-i18n="my_orders">طلباتي</span></a>
+                        <a href="#" id="studentLogout"><i class="fas fa-sign-out-alt"></i> <span
+                                data-i18n="logout">تسجيل خروج</span></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="student-main">
+            <div class="categories-section">
+                <h2 data-i18n="categories_title"><i class="fas fa-th-large"></i> الفئات</h2>
+                <div class="categories-grid" id="studentCategories"></div>
+            </div>
+
+            <div class="meals-section">
+                <h2 data-i18n="meals_title"><i class="fas fa-hamburger"></i> الوجبات المتاحة</h2>
+                <div class="meals-grid" id="studentMeals"></div>
+            </div>
+        </main>
+
+        <!-- سلة التسوق -->
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h3 data-i18n="cart_title"><i class="fas fa-shopping-cart"></i> سلة التسوق</h3>
+                <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span data-i18n="cart_total">الإجمالي:</span>
+                    <span id="cartTotal">0 ر.ي</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn" data-i18n="checkout_btn">
+                    <i class="fas fa-credit-card"></i> الذهاب إلى الدفع
+                </button>
+            </div>
+        </div>
+
+        <!-- نافذة الدفع -->
+        <div class="modal" id="checkoutModal">
+            <div class="modal-content checkout-modal">
+                <button class="modal-close" id="closeCheckout">&times;</button>
+                <h2 data-i18n="checkout_title"><i class="fas fa-credit-card"></i> تأكيد الطلب والدفع</h2>
+
+                <div class="checkout-items" id="checkoutItems"></div>
+
+                <div class="checkout-total">
+                    <h3><span data-i18n="cart_total">المجموع الكلي:</span> <span id="checkoutTotal">0 ر.ي</span></h3>
+                </div>
+
+                <div class="payment-methods">
+                    <h4 data-i18n="payment_method_title"><i class="fas fa-wallet"></i> طريقة الدفع</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card" checked>
+                            <i class="fas fa-credit-card"></i>
+                            <span data-i18n="card_payment">بطاقة إلكترونية</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cash">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span data-i18n="cash_payment">دفع نقدي عند الاستلام</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="wallet">
+                            <i class="fas fa-wallet"></i>
+                            <span data-i18n="wallet_payment">المحفظة الإلكترونية</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card-details" id="cardDetails">
+                    <h4 data-i18n="card_details"><i class="fas fa-credit-card"></i> تفاصيل البطاقة</h4>
+                    <div class="form-group">
+                        <label data-i18n="card_number">رقم البطاقة</label>
+                        <input type="text" id="cardNumber" data-i18n="card_number" placeholder="1234 5678 9012 3456"
+                            maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="expiry_date">تاريخ الانتهاء</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="cvv_code">رمز CVV</label>
+                            <input type="text" id="cardCvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-actions">
+                    <button class="cancel-btn" id="cancelCheckout" data-i18n="cancel">إلغاء</button>
+                    <button class="confirm-payment-btn" id="confirmPayment" data-i18n="confirm_payment">
+                        <i class="fas fa-check"></i> تأكيد الدفع
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة نجاح الدفع -->
+        <div class="modal" id="successModal">
+            <div class="modal-content success-modal">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 data-i18n="payment_success">تم الدفع بنجاح!</h2>
+                <p><span data-i18n="order_number">رقم طلبك:</span> <span id="orderNumber"></span></p>
+                <p data-i18n="payment_success_msg">شكراً لطلبك، سيتم تحضير وجباتك قريباً</p>
+                <button class="close-success-btn" id="closeSuccess" data-i18n="ok_btn">حسناً</button>
+            </div>
+        </div>
+
+        <!-- نافذة طلبات الطالب -->
+        <div class="modal" id="studentOrdersModal">
+            <div class="modal-content orders-modal">
+                <button class="modal-close" id="closeStudentOrders">&times;</button>
+                <h2 data-i18n="previous_orders"><i class="fas fa-history"></i> طلباتي السابقة</h2>
+                <div class="orders-list" id="studentOrdersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- واجهة الموظف -->
+    <div id="employeeInterface" class="admin-interface hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-utensils"></i>
+                <span data-i18n="system_title">نظام الطعام</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="meals">
+                    <i class="fas fa-hamburger"></i>
+                    <span data-i18n="nav_meals">إدارة الوجبات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="orders">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span data-i18n="nav_orders">الطلبات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="invoices">
+                    <i class="fas fa-file-invoice"></i>
+                    <span data-i18n="nav_invoices">الفواتير</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="employeeLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-i18n="logout">تسجيل خروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 data-i18n="dashboard_title">لوحة تحكم الموظف</h1>
+                <div class="header-left">
+                    <span id="employeeNameDisplay">الموظف</span>
+                </div>
+            </header>
+
+            <!-- صفحة إدارة الوجبات -->
+            <div class="admin-page" id="mealsPage">
+                <div class="page-header">
+                    <h2 data-i18n="meals_management"><i class="fas fa-hamburger"></i> إدارة الوجبات</h2>
+                    <div class="search-box">
+                        <input type="text" id="mealsSearch" data-i18n="search_meals" placeholder="ابحث عن وجبات...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="meals_list">قائمة الوجبات</h3>
+                        <button class="add-btn" id="addMealBtn" data-i18n="add_meal">
+                            <i class="fas fa-plus"></i> إضافة وجبة جديدة
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_id">الرقم</th>
+                                    <th data-i18n="th_name">اسم الوجبة</th>
+                                    <th data-i18n="th_category">الفئة</th>
+                                    <th data-i18n="th_price">السعر</th>
+                                    <th data-i18n="th_status">الحالة</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mealsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الطلبات -->
+            <div class="admin-page hidden" id="ordersPage">
+                <div class="page-header">
+                    <h2 data-i18n="orders_management"><i class="fas fa-clipboard-list"></i> إدارة الطلبات</h2>
+                    <div class="search-box">
+                        <input type="text" id="ordersSearch" data-i18n="search_orders" placeholder="ابحث عن طلبات...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="orders_list">قائمة الطلبات</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_order_num">رقم الطلب</th>
+                                    <th data-i18n="th_student">الطالب</th>
+                                    <th data-i18n="th_date">التاريخ</th>
+                                    <th data-i18n="th_total">المجموع</th>
+                                    <th data-i18n="th_payment">طريقة الدفع</th>
+                                    <th data-i18n="th_status">الحالة</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الفواتير -->
+            <div class="admin-page hidden" id="invoicesPage">
+                <div class="page-header">
+                    <h2 data-i18n="invoices_management"><i class="fas fa-file-invoice"></i> إدارة الفواتير</h2>
+                    <div class="search-box">
+                        <input type="text" id="invoicesSearch" data-i18n="search_invoices"
+                            placeholder="ابحث عن فواتير...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="invoices_list">قائمة الفواتير</h3>
+                        <button class="add-btn" id="createInvoiceBtn" data-i18n="create_invoice">
+                            <i class="fas fa-plus"></i> إنشاء فاتورة
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_invoice_num">رقم الفاتورة</th>
+                                    <th data-i18n="th_order">الطلب</th>
+                                    <th data-i18n="th_date">التاريخ</th>
+                                    <th data-i18n="th_total">المجموع</th>
+                                    <th data-i18n="th_payment_status">حالة الدفع</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoicesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- نافذة إضافة وجبة -->
+        <div class="modal" id="addMealModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeAddMeal">&times;</button>
+                <h2 data-i18n="add_meal"><i class="fas fa-plus-circle"></i> إضافة وجبة جديدة</h2>
+                <form id="addMealForm">
+                    <div class="form-group">
+                        <label data-i18n="meal_name">اسم الوجبة</label>
+                        <input type="text" id="mealName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="th_category">الفئة</label>
+                        <select id="mealCategory" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="th_price">السعر (ر.ي)</label>
+                        <input type="number" id="mealPrice" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="description">الوصف</label>
+                        <textarea id="mealDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="status">الحالة</label>
+                        <select id="mealStatus">
+                            <option value="available" data-i18n="available">متاحة</option>
+                            <option value="unavailable" data-i18n="unavailable">غير متاحة</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelAddMeal" data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_meal">
+                            <i class="fas fa-save"></i> حفظ الوجبة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تعديل وجبة -->
+        <div class="modal" id="editMealModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeEditMeal">&times;</button>
+                <h2 data-i18n="save_changes"><i class="fas fa-edit"></i> تعديل الوجبة</h2>
+                <form id="editMealForm">
+                    <input type="hidden" id="editMealId">
+                    <div class="form-group">
+                        <label data-i18n="meal_name">اسم الوجبة</label>
+                        <input type="text" id="editMealName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="th_category">الفئة</label>
+                        <select id="editMealCategory" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="th_price">السعر (ر.ي)</label>
+                        <input type="number" id="editMealPrice" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="description">الوصف</label>
+                        <textarea id="editMealDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="status">الحالة</label>
+                        <select id="editMealStatus">
+                            <option value="available" data-i18n="available">متاحة</option>
+                            <option value="unavailable" data-i18n="unavailable">غير متاحة</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelEditMeal" data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_changes">
+                            <i class="fas fa-save"></i> حفظ التعديلات
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تغيير حالة الطلب -->
+        <div class="modal" id="updateOrderStatusModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeUpdateStatus">&times;</button>
+                <h2 data-i18n="update_status"><i class="fas fa-sync-alt"></i> تحديث حالة الطلب</h2>
+                <form id="updateOrderStatusForm">
+                    <input type="hidden" id="updateOrderId">
+                    <div class="form-group">
+                        <label data-i18n="new_status">الحالة الجديدة</label>
+                        <select id="newOrderStatus" required>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="preparing">جاري التحضير</option>
+                            <option value="ready">جاهز</option>
+                            <option value="delivered">تم التسليم</option>
+                            <option value="cancelled">ملغى</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelUpdateStatus"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="update_status">
+                            <i class="fas fa-check"></i> تحديث الحالة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة عرض الفاتورة -->
+        <div class="modal" id="viewInvoiceModal">
+            <div class="modal-content invoice-modal">
+                <button class="modal-close" id="closeViewInvoice">&times;</button>
+                <div class="invoice-preview" id="invoicePreview"></div>
+                <div class="invoice-actions">
+                    <button class="print-btn" id="printInvoice" data-i18n="print_invoice">
+                        <i class="fas fa-print"></i> طباعة الفاتورة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة إنشاء فاتورة -->
+        <div class="modal" id="createInvoiceModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeCreateInvoice">&times;</button>
+                <h2 data-i18n="create_invoice_btn"><i class="fas fa-file-invoice-dollar"></i> إنشاء فاتورة جديدة</h2>
+                <form id="createInvoiceForm">
+                    <div class="form-group">
+                        <label data-i18n="select_order">اختر الطلب</label>
+                        <select id="invoiceOrderSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="notes">ملاحظات</label>
+                        <textarea id="invoiceNotes" rows="3" data-i18n="notes"
+                            placeholder="أي ملاحظات على الفاتورة..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelCreateInvoice"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="create_invoice_btn">
+                            <i class="fas fa-file-invoice"></i> إنشاء الفاتورة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- واجهة المدير -->
+    <div id="managerInterface" class="admin-interface hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-utensils"></i>
+                <span data-i18n="system_title">نظام الطعام</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span data-i18n="nav_dashboard">لوحة التحكم</span>
+                </a>
+                <a href="#" class="nav-item" data-page="categories">
+                    <i class="fas fa-th"></i>
+                    <span data-i18n="nav_categories">إدارة الفئات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="meals">
+                    <i class="fas fa-hamburger"></i>
+                    <span data-i18n="nav_meals">إدارة الوجبات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="students">
+                    <i class="fas fa-user-graduate"></i>
+                    <span data-i18n="nav_students">الطلاب</span>
+                </a>
+                <a href="#" class="nav-item" data-page="employees">
+                    <i class="fas fa-users"></i>
+                    <span data-i18n="nav_employees">الموظفين</span>
+                </a>
+                <a href="#" class="nav-item" data-page="orders">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span data-i18n="nav_orders">الطلبات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="invoices">
+                    <i class="fas fa-file-invoice"></i>
+                    <span data-i18n="nav_invoices">الفواتير</span>
+                </a>
+                <a href="#" class="nav-item" data-page="inventory">
+                    <i class="fas fa-boxes"></i>
+                    <span data-i18n="nav_inventory">تقرير المخزون</span>
+                </a>
+                <a href="#" class="nav-item" data-page="usersReport">
+                    <i class="fas fa-chart-bar"></i>
+                    <span data-i18n="nav_users_report">تقرير المستخدمين</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="managerLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-i18n="logout">تسجيل خروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 data-i18n="dashboard_title">لوحة تحكم المدير</h1>
+                <div class="header-left">
+                    <span id="managerNameDisplay">المدير</span>
+                </div>
+            </header>
+
+            <!-- صفحة لوحة التحكم -->
+            <div class="admin-page" id="dashboardPage">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-hamburger stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 data-i18n="meals_stat">الوجبات</h3>
+                            <p id="totalMeals">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-graduate stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 data-i18n="students_stat">الطلاب</h3>
+                            <p id="totalStudents">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 data-i18n="employees_stat">الموظفين</h3>
+                            <p id="totalEmployees">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart stat-icon"></i>
+                        <div class="stat-info">
+                            <h3 data-i18n="orders_today_stat">الطلبات اليوم</h3>
+                            <p id="todayOrders">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="recent_orders">الطلبات الأخيرة</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_order_num">رقم الطلب</th>
+                                    <th data-i18n="th_student">الطالب</th>
+                                    <th data-i18n="th_date">التاريخ</th>
+                                    <th data-i18n="th_total">المجموع</th>
+                                    <th data-i18n="th_status">الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentOrdersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة إدارة الفئات -->
+            <div class="admin-page hidden" id="categoriesPage">
+                <div class="page-header">
+                    <h2 data-i18n="categories_management"><i class="fas fa-th"></i> إدارة الفئات</h2>
+                    <div class="search-box">
+                        <input type="text" id="categoriesSearch" data-i18n="search_categories"
+                            placeholder="ابحث عن فئات...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="categories_list">قائمة الفئات</h3>
+                        <button class="add-btn" id="addCategoryBtn" data-i18n="add_category">
+                            <i class="fas fa-plus"></i> إضافة فئة جديدة
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_id">الرقم</th>
+                                    <th data-i18n="th_name">اسم الفئة</th>
+                                    <th data-i18n="th_meals_count">عدد الوجبات</th>
+                                    <th data-i18n="th_add_date">تاريخ الإضافة</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة إدارة الوجبات (للمدير) -->
+            <div class="admin-page hidden" id="mealsPageManager">
+                <div class="page-header">
+                    <h2 data-i18n="meals_management"><i class="fas fa-hamburger"></i> إدارة الوجبات</h2>
+                    <div class="search-box">
+                        <input type="text" id="mealsSearchManager" data-i18n="search_meals"
+                            placeholder="ابحث عن وجبات...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="meals_list">قائمة الوجبات</h3>
+                        <button class="add-btn" id="addMealBtnManager" data-i18n="add_meal">
+                            <i class="fas fa-plus"></i> إضافة وجبة جديدة
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_id">الرقم</th>
+                                    <th data-i18n="th_name">اسم الوجبة</th>
+                                    <th data-i18n="th_category">الفئة</th>
+                                    <th data-i18n="th_price">السعر</th>
+                                    <th data-i18n="th_status">الحالة</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mealsTableBodyManager"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الطلاب -->
+            <div class="admin-page hidden" id="studentsPage">
+                <div class="page-header">
+                    <h2 data-i18n="students_management"><i class="fas fa-user-graduate"></i> إدارة الطلاب</h2>
+                    <div class="search-box">
+                        <input type="text" id="studentsSearch" data-i18n="search_students"
+                            placeholder="ابحث عن طلاب...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="students_list">قائمة الطلاب</h3>
+                        <button class="add-btn" id="addStudentBtn" data-i18n="add_student">
+                            <i class="fas fa-plus"></i> إضافة طالب جديد
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_id">الرقم</th>
+                                    <th data-i18n="th_name">الاسم</th>
+                                    <th data-i18n="th_student_id">رقم الطالب</th>
+                                    <th data-i18n="th_email">البريد الإلكتروني</th>
+                                    <th data-i18n="th_reg_date">تاريخ التسجيل</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الموظفين -->
+            <div class="admin-page hidden" id="employeesPage">
+                <div class="page-header">
+                    <h2 data-i18n="employees_management"><i class="fas fa-users"></i> إدارة الموظفين</h2>
+                    <div class="search-box">
+                        <input type="text" id="employeesSearch" data-i18n="search_employees"
+                            placeholder="ابحث عن موظفين...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="employees_list">قائمة الموظفين</h3>
+                        <button class="add-btn" id="addEmployeeBtn" data-i18n="add_employee">
+                            <i class="fas fa-plus"></i> إضافة موظف جديد
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_id">الرقم</th>
+                                    <th data-i18n="th_name">الاسم</th>
+                                    <th data-i18n="th_username">اسم المستخدم</th>
+                                    <th data-i18n="th_add_date">تاريخ الإضافة</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الطلبات (للمدير) -->
+            <div class="admin-page hidden" id="ordersPageManager">
+                <div class="page-header">
+                    <h2 data-i18n="orders_management"><i class="fas fa-clipboard-list"></i> إدارة الطلبات</h2>
+                    <div class="search-box">
+                        <input type="text" id="ordersSearchManager" data-i18n="search_orders"
+                            placeholder="ابحث عن طلبات...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="orders_list">قائمة الطلبات</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_order_num">رقم الطلب</th>
+                                    <th data-i18n="th_student">الطالب</th>
+                                    <th data-i18n="th_date">التاريخ</th>
+                                    <th data-i18n="th_total">المجموع</th>
+                                    <th data-i18n="th_payment">طريقة الدفع</th>
+                                    <th data-i18n="th_status">الحالة</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBodyManager"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الفواتير (للمدير) -->
+            <div class="admin-page hidden" id="invoicesPageManager">
+                <div class="page-header">
+                    <h2 data-i18n="invoices_management"><i class="fas fa-file-invoice"></i> إدارة الفواتير</h2>
+                    <div class="search-box">
+                        <input type="text" id="invoicesSearchManager" data-i18n="search_invoices"
+                            placeholder="ابحث عن فواتير...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="invoices_list">قائمة الفواتير</h3>
+                        <button class="add-btn" id="createInvoiceBtnManager" data-i18n="create_invoice">
+                            <i class="fas fa-plus"></i> إنشاء فاتورة
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_invoice_num">رقم الفاتورة</th>
+                                    <th data-i18n="th_order">الطلب</th>
+                                    <th data-i18n="th_date">التاريخ</th>
+                                    <th data-i18n="th_total">المجموع</th>
+                                    <th data-i18n="th_payment_status">حالة الدفع</th>
+                                    <th data-i18n="th_actions">العمليات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoicesTableBodyManager"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة تقرير المخزون -->
+            <div class="admin-page hidden" id="inventoryPage">
+                <div class="page-header">
+                    <h2 data-i18n="nav_inventory"><i class="fas fa-boxes"></i> تقرير المخزون</h2>
+                    <button class="add-btn" id="printInventoryReport" data-i18n="print_report">
+                        <i class="fas fa-print"></i> طباعة التقرير
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="inventory_status">حالة المخزون</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="meal_name">الوجبة</th>
+                                    <th data-i18n="th_category">الفئة</th>
+                                    <th data-i18n="th_price">السعر</th>
+                                    <th data-i18n="th_status">الحالة</th>
+                                    <th data-i18n="notes">ملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة تقرير المستخدمين -->
+            <div class="admin-page hidden" id="usersReportPage">
+                <div class="page-header">
+                    <h2 data-i18n="nav_users_report"><i class="fas fa-chart-bar"></i> تقرير المستخدمين</h2>
+                    <button class="add-btn" id="printUsersReport" data-i18n="print_report">
+                        <i class="fas fa-print"></i> طباعة التقرير
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 data-i18n="users_statistics">إحصائيات المستخدمين</h3>
+                    </div>
+                    <div class="report-stats">
+                        <div class="report-stat">
+                            <h4 data-i18n="students_stat">إجمالي الطلاب</h4>
+                            <p id="reportTotalStudents">0</p>
+                        </div>
+                        <div class="report-stat">
+                            <h4 data-i18n="employees_stat">إجمالي الموظفين</h4>
+                            <p id="reportTotalEmployees">0</p>
+                        </div>
+                        <div class="report-stat">
+                            <h4 data-i18n="orders_today_stat">طلبات اليوم</h4>
+                            <p id="reportTodayOrders">0</p>
+                        </div>
+                        <div class="report-stat">
+                            <h4 data-i18n="total_revenue">إجمالي الإيرادات</h4>
+                            <p id="reportTotalRevenue">0 ر.ي</p>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="user_type">نوع المستخدم</th>
+                                    <th data-i18n="th_name">الاسم</th>
+                                    <th data-i18n="th_reg_date">تاريخ التسجيل</th>
+                                    <th data-i18n="orders_count">عدد الطلبات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersReportTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+
+        <!-- النوافذ المنبثقة للمدير -->
+        <!-- نافذة إضافة فئة -->
+        <div class="modal" id="addCategoryModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeAddCategory">&times;</button>
+                <h2 data-i18n="add_category_title"><i class="fas fa-plus-circle"></i> إضافة فئة جديدة</h2>
+                <form id="addCategoryForm">
+                    <div class="form-group">
+                        <label data-i18n="category_name_label">اسم الفئة</label>
+                        <input type="text" id="categoryName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="description_label">الوصف</label>
+                        <textarea id="categoryDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelAddCategory"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_category">
+                            <i class="fas fa-save"></i> حفظ الفئة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تعديل فئة -->
+        <div class="modal" id="editCategoryModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeEditCategory">&times;</button>
+                <h2 data-i18n="edit_category_title"><i class="fas fa-edit"></i> تعديل الفئة</h2>
+                <form id="editCategoryForm">
+                    <input type="hidden" id="editCategoryId">
+                    <div class="form-group">
+                        <label data-i18n="category_name_label">اسم الفئة</label>
+                        <input type="text" id="editCategoryName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="description_label">الوصف</label>
+                        <textarea id="editCategoryDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelEditCategory"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_changes">
+                            <i class="fas fa-save"></i> حفظ التعديلات
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة إضافة وجبة -->
+        <div class="modal" id="addMealModalManager">
+            <div class="modal-content">
+                <button class="modal-close" id="closeAddMealManager">&times;</button>
+                <h2 data-i18n="add_meal_title"><i class="fas fa-plus-circle"></i> إضافة وجبة جديدة</h2>
+                <form id="addMealFormManager">
+                    <div class="form-group">
+                        <label data-i18n="meal_name_label">اسم الوجبة</label>
+                        <input type="text" id="mealNameManager" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="category_label">الفئة</label>
+                        <select id="mealCategoryManager" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="price_label">السعر (ر.ي)</label>
+                        <input type="number" id="mealPriceManager" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="description_label">الوصف</label>
+                        <textarea id="mealDescriptionManager" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="status_label">الحالة</label>
+                        <select id="mealStatusManager">
+                            <option value="available" data-i18n="available">متاحة</option>
+                            <option value="unavailable" data-i18n="unavailable">غير متاحة</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelAddMealManager"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_meal">
+                            <i class="fas fa-save"></i> حفظ الوجبة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تعديل وجبة -->
+        <div class="modal" id="editMealModalManager">
+            <div class="modal-content">
+                <button class="modal-close" id="closeEditMealManager">&times;</button>
+                <h2 data-i18n="edit_meal_title"><i class="fas fa-edit"></i> تعديل الوجبة</h2>
+                <form id="editMealFormManager">
+                    <input type="hidden" id="editMealIdManager">
+                    <div class="form-group">
+                        <label data-i18n="meal_name_label">اسم الوجبة</label>
+                        <input type="text" id="editMealNameManager" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="category_label">الفئة</label>
+                        <select id="editMealCategoryManager" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="price_label">السعر (ر.ي)</label>
+                        <input type="number" id="editMealPriceManager" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="description_label">الوصف</label>
+                        <textarea id="editMealDescriptionManager" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="status_label">الحالة</label>
+                        <select id="editMealStatusManager">
+                            <option value="available" data-i18n="available">متاحة</option>
+                            <option value="unavailable" data-i18n="unavailable">غير متاحة</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelEditMealManager"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_changes">
+                            <i class="fas fa-save"></i> حفظ التعديلات
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة إضافة طالب -->
+        <div class="modal" id="addStudentModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeAddStudent">&times;</button>
+                <h2 data-i18n="add_student_title"><i class="fas fa-user-plus"></i> إضافة طالب جديد</h2>
+                <form id="addStudentForm">
+                    <div class="form-group">
+                        <label data-i18n="full_name_label">الاسم الكامل</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="student_id_label">رقم الطالب</label>
+                        <input type="text" id="studentIdCard" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="email_label">البريد الإلكتروني</label>
+                        <input type="email" id="studentEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password_label">كلمة المرور</label>
+                        <input type="password" id="studentPasswordNew" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelAddStudent" data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_student">
+                            <i class="fas fa-save"></i> حفظ الطالب
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة إضافة موظف -->
+        <div class="modal" id="addEmployeeModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeAddEmployee">&times;</button>
+                <h2 data-i18n="add_employee_title"><i class="fas fa-user-plus"></i> إضافة موظف جديد</h2>
+                <form id="addEmployeeForm">
+                    <div class="form-group">
+                        <label data-i18n="full_name_label">الاسم الكامل</label>
+                        <input type="text" id="employeeFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="username_label">اسم المستخدم</label>
+                        <input type="text" id="employeeUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="employee_password_label">الرمز السري للموظف</label>
+                        <input type="password" id="employeePasswordNew" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="confirm_password_label">تأكيد الرمز السري</label>
+                        <input type="password" id="employeeConfirmPassword" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelAddEmployee"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="save_employee">
+                            <i class="fas fa-save"></i> حفظ الموظف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تأكيد كلمة المرور لحذف الموظف -->
+        <div class="modal" id="confirmDeleteModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeConfirmDelete">&times;</button>
+                <h2 data-i18n="confirm_delete_title"><i class="fas fa-exclamation-triangle"></i> تأكيد الحذف</h2>
+                <p data-i18n="confirm_delete_employee_message">لحذف هذا الموظف، يرجى إدخال رمز المدير السري</p>
+                <form id="confirmDeleteForm">
+                    <input type="hidden" id="deleteEmployeeId">
+                    <div class="form-group">
+                        <label data-i18n="manager_password_label">رمز المدير السري</label>
+                        <input type="password" id="managerPasswordConfirm" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelConfirmDelete"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="delete-btn" data-i18n="delete">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة تغيير حالة الطلب -->
+        <div class="modal" id="updateOrderStatusModalManager">
+            <div class="modal-content">
+                <button class="modal-close" id="closeUpdateStatusManager">&times;</button>
+                <h2 data-i18n="update_order_status_title"><i class="fas fa-sync-alt"></i> تحديث حالة الطلب</h2>
+                <form id="updateOrderStatusFormManager">
+                    <input type="hidden" id="updateOrderIdManager">
+                    <div class="form-group">
+                        <label data-i18n="new_status_label">الحالة الجديدة</label>
+                        <select id="newOrderStatusManager" required>
+                            <option value="pending" data-i18n="status_pending">قيد الانتظار</option>
+                            <option value="preparing" data-i18n="status_preparing">جاري التحضير</option>
+                            <option value="ready" data-i18n="status_ready">جاهز</option>
+                            <option value="delivered" data-i18n="status_delivered">تم التسليم</option>
+                            <option value="cancelled" data-i18n="status_cancelled">ملغى</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelUpdateStatusManager"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="update_status">
+                            <i class="fas fa-check"></i> تحديث الحالة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة عرض الفاتورة -->
+        <div class="modal" id="viewInvoiceModalManager">
+            <div class="modal-content invoice-modal">
+                <button class="modal-close" id="closeViewInvoiceManager">&times;</button>
+                <div class="invoice-preview" id="invoicePreviewManager"></div>
+                <div class="invoice-actions">
+                    <button class="print-btn" id="printInvoiceManager" data-i18n="print_invoice">
+                        <i class="fas fa-print"></i> طباعة الفاتورة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة إنشاء فاتورة -->
+        <div class="modal" id="createInvoiceModalManager">
+            <div class="modal-content">
+                <button class="modal-close" id="closeCreateInvoiceManager">&times;</button>
+                <h2 data-i18n="create_invoice_title"><i class="fas fa-file-invoice-dollar"></i> إنشاء فاتورة جديدة</h2>
+                <form id="createInvoiceFormManager">
+                    <div class="form-group">
+                        <label data-i18n="select_order_label">اختر الطلب</label>
+                        <select id="invoiceOrderSelectManager" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="notes_label">ملاحظات</label>
+                        <textarea id="invoiceNotesManager" rows="3" data-i18n="invoice_notes_placeholder"
+                            placeholder="أي ملاحظات على الفاتورة..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelCreateInvoiceManager"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="save-btn" data-i18n="create_invoice">
+                            <i class="fas fa-file-invoice"></i> إنشاء الفاتورة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة حذف فئة -->
+        <div class="modal" id="deleteCategoryModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeDeleteCategory">&times;</button>
+                <h2 data-i18n="delete_category_title"><i class="fas fa-trash"></i> حذف الفئة</h2>
+                <p data-i18n="delete_category_confirm">هل أنت متأكد من حذف هذه الفئة؟</p>
+                <form id="deleteCategoryForm">
+                    <input type="hidden" id="deleteCategoryId">
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelDeleteCategory"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="delete-btn" data-i18n="delete">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- نافذة حذف طالب -->
+        <div class="modal" id="deleteStudentModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeDeleteStudent">&times;</button>
+                <h2 data-i18n="delete_student_title"><i class="fas fa-trash"></i> حذف الطالب</h2>
+                <p data-i18n="delete_student_confirm">هل أنت متأكد من حذف هذا الطالب؟</p>
+                <form id="deleteStudentForm">
+                    <input type="hidden" id="deleteStudentId">
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancelDeleteStudent"
+                            data-i18n="cancel">إلغاء</button>
+                        <button type="submit" class="delete-btn" data-i18n="delete">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر الإعدادات العائم -->
+    <div class="floating-settings-btn hidden" id="globalSettingsBtn">
+        <i class="fas fa-cogs"></i>
+    </div>
+
+    <!-- نافذة الإعدادات العامة -->
+    <div class="modal" id="globalSettingsModal">
+        <div class="modal-content settings-modal">
+            <button class="modal-close" id="closeGlobalSettings">&times;</button>
+            <h2 data-i18n="settings_title"><i class="fas fa-cogs"></i> إعدادات النظام</h2>
+
+            <div class="settings-container">
+                <!-- الإعدادات العامة (للمدير فقط) -->
+                <div class="settings-section hidden" id="generalSettingsSection">
+                    <h3 data-i18n="general_settings_title"><i class="fas fa-globe"></i> الإعدادات العامة</h3>
+                    <div class="settings-content">
+                        <div class="setting-item">
+                            <label data-i18n="university_name_label">اسم الجامعة</label>
+                            <input type="text" id="universityName" value="الجامعة اليمنية">
+                        </div>
+                        <div class="setting-item">
+                            <label data-i18n="currency_label">العملة</label>
+                            <select id="currency">
+                                <option value="YER" selected data-i18n="currency_yer">الريال اليمني (ر.ي)</option>
+                                <option value="AED" data-i18n="currency_aed">الدرهم الإماراتي (د.إ)</option>
+                                <option value="SAR" data-i18n="currency_sar">الريال السعودي (ر.س)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إعدادات المظهر (للجميع) -->
+                <div class="settings-section">
+                    <h3 data-i18n="appearance_settings_title"><i class="fas fa-palette"></i> إعدادات المظهر</h3>
+                    <div class="settings-content">
+                        <div class="setting-item">
+                            <label data-i18n="primary_color_label">اللون الأساسي</label>
+                            <input type="color" id="primaryColor" value="#2E7D32">
+                        </div>
+                        <div class="setting-item">
+                            <label data-i18n="secondary_color_label">اللون الثانوي</label>
+                            <input type="color" id="secondaryColor" value="#F9A825">
+                        </div>
+                        <div class="setting-item">
+                            <label data-i18n="background_color_label">لون الخلفية</label>
+                            <input type="color" id="backgroundColor" value="#F5F5F5">
+                        </div>
+                        <div class="setting-item">
+                            <label data-i18n="font_family_label">نوع الخط</label>
+                            <select id="fontFamily">
+                                <option value="Cairo" selected>Cairo</option>
+                                <option value="Tajawal">Tajawal</option>
+                                <option value="Roboto">Roboto</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label data-i18n="language_label">اللغة</label>
+                            <select id="defaultLanguage">
+                                <option value="ar" selected data-i18n="lang_ar">العربية</option>
+                                <option value="en" data-i18n="lang_en">English</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إعدادات الإشعارات (للجميع) -->
+                <div class="settings-section">
+                    <h3 data-i18n="notifications_settings_title"><i class="fas fa-bell"></i> إعدادات الإشعارات</h3>
+                    <div class="settings-content">
+                        <div class="setting-item toggle">
+                            <label data-i18n="internal_notifications_label">الإشعارات الداخلية</label>
+                            <label class="switch">
+                                <input type="checkbox" id="enableInternalNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إعدادات متقدمة للإشعارات (للمدير والموظف) -->
+                <div class="settings-section hidden" id="advancedNotificationsSection">
+                    <div class="settings-content">
+                        <div class="setting-item toggle">
+                            <label data-i18n="email_notifications_label">إشعارات البريد الإلكتروني</label>
+                            <label class="switch">
+                                <input type="checkbox" id="enableEmailNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item toggle">
+                            <label data-i18n="sms_notifications_label">إشعارات الرسائل النصية</label>
+                            <label class="switch">
+                                <input type="checkbox" id="enableSmsNotifications">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item toggle">
+                            <label data-i18n="new_order_notifications_label">إشعارات الطلبات الجديدة</label>
+                            <label class="switch">
+                                <input type="checkbox" id="newOrderNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إعدادات النسخ الاحتياطي (للمدير فقط) -->
+                <div class="settings-section hidden" id="backupSettingsSection">
+                    <h3 data-i18n="backup_settings_title"><i class="fas fa-database"></i> النسخ الاحتياطي</h3>
+                    <div class="settings-content">
+                        <div class="backup-actions">
+                            <button class="backup-btn" id="createBackup" data-i18n="create_backup">
+                                <i class="fas fa-download"></i> إنشاء نسخة احتياطية
+                            </button>
+                            <button class="backup-btn restore" id="restoreBackup" data-i18n="restore_backup">
+                                <i class="fas fa-upload"></i> استعادة نسخة احتياطية
+                            </button>
+                        </div>
+                        <input type="file" id="backupFileInput" accept=".json" style="display:none;">
+                        <div class="backup-info">
+                            <p><span data-i18n="last_backup_label">آخر نسخة احتياطية:</span> <span
+                                    id="lastBackupDate">لم يتم إنشاء نسخة</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="cancel-btn" id="resetSettings" data-i18n="reset_settings">إعادة تعيين</button>
+                    <button class="save-btn" id="saveSettings" data-i18n="save_settings">
+                        <i class="fas fa-save"></i> حفظ الإعدادات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الدفع بالبطاقة -->
+    <div class="modal" id="cardPaymentModal">
+        <div class="modal-content card-modal">
+            <button class="modal-close"
+                onclick="document.getElementById('cardPaymentModal').classList.remove('show')">&times;</button>
+            <h2 data-i18n="card_payment_title"><i class="fas fa-credit-card"></i> الدفع بالبطاقة</h2>
+
+            <form id="cardPaymentForm" onsubmit="event.preventDefault(); processOrder('card');">
+                <div class="form-group">
+                    <label data-i18n="card_number_label">رقم البطاقة</label>
+                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="expiry_date_label">تاريخ الانتهاء</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="cvv_code_label">رمز الأمان (CVV)</label>
+                        <input type="password" id="cardCvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="card_holder_label">اسم حامل البطاقة</label>
+                    <input type="text" id="cardHolder" data-i18n="card_holder_placeholder"
+                        placeholder="الاسم كما في البطاقة" required>
+                </div>
+                <button type="submit" class="checkout-btn" data-i18n="confirm_payment">
+                    <i class="fas fa-check-circle"></i> إتمام الدفع
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div class="notifications-container" id="notificationsContainer"></div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
